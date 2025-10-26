@@ -1,0 +1,96 @@
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;800&display=swap");
+
+:root {
+  --primary-color: #ba4949;
+  --secondary-color: #fff;
+  --hover-color: #ca5959;
+  --background-overlay: rgba(255, 255, 255, 0.1);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Montserrat', sans-serif;
+}
+
+body {
+  width: 100%;
+  min-height: 100vh;
+  background-color: var(--primary-color);
+  color: var(--secondary-color);
+  transition: background-color 0.5s ease;
+}
+
+.container {
+  max-width: 620px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.pomodoro, .break {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 2rem;
+  text-align: center;
+  background: var(--background-overlay);
+  border-radius: 10px;
+  margin-top: 2rem;
+}
+
+h1 {
+  font-size: 1.5rem;
+  font-weight: bold;
+  margin-bottom: 1rem;
+}
+
+#timer, #break-timer {
+  font-size: 6rem;
+  font-weight: bold;
+  margin: 2rem 0;
+}
+
+button {
+  background: transparent;
+  color: var(--secondary-color);
+  border: 2px solid var(--secondary-color);
+  padding: 0.8rem 2rem;
+  margin: 0.2rem;
+  font-size: 1.2rem;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+button:hover {
+  background: var(--secondary-color);
+  color: var(--primary-color);
+}
+
+#start, #start-break {
+  background: var(--secondary-color);
+  color: var(--primary-color);
+  border: none;
+  font-weight: bold;
+}
+
+#start:hover, #start-break:hover {
+  background: var(--hover-color);
+  color: var(--secondary-color);
+}
+
+@media (max-width: 480px) {
+  .pomodoro, .break {
+    margin: 1rem;
+    padding: 1rem;
+  }
+
+  #timer, #break-timer {
+    font-size: 4rem;
+  }
+
+  button {
+    padding: 0.6rem 1.5rem;
+    font-size: 1rem;
+  }
+}

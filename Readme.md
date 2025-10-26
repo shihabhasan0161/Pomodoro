@@ -1,0 +1,1 @@
+## I made this Pomodoro App just for my personal use! To help me remain productive.

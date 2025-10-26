@@ -1,0 +1,106 @@
+const startButton = document.getElementById("start");
+const pauseButton = document.getElementById("pause");
+const startBreakButton = document.getElementById("start-break");
+const pauseBreakButton = document.getElementById("pause-break");
+const timerDisplay = document.getElementById("timer");
+const pomodoroDisplay = document.getElementById("time25");
+const breakDisplay = document.getElementById("time5");
+const resetButton = document.getElementById("reset");
+const resetBreakButton = document.getElementById("reset-break");
+
+let pomodoroTimer = 25 * 60;
+let breakTimer = 5 * 60;
+let pomodoroPausedTime = pomodoroTimer;
+let breakPausedTime = breakTimer;
+
+let pomodoroInterval;
+let breakInterval;
+let isPomodoroStarted = false;
+let isBreakStarted = false;
+
+function updatePomodoroDisplay() {
+    const minutes = Math.floor(pomodoroTimer / 60).toString().padStart(2, '0');
+    const seconds = (pomodoroTimer % 60).toString().padStart(2, '0');
+    pomodoroDisplay.textContent = `${minutes}:${seconds}`;
+}
+
+function updateBreakDisplay() {
+    const minutes = Math.floor(breakTimer / 60).toString().padStart(2, '0');
+    const seconds = (breakTimer % 60).toString().padStart(2, '0');
+    breakDisplay.textContent = `${minutes}:${seconds}`;
+}
+
+function startPomodoroTimer() {
+    if(isPomodoroStarted) return;
+    isPomodoroStarted = true;
+    pomodoroInterval = setInterval(() => {
+        if (pomodoroTimer > 0) {
+            pomodoroTimer--;
+            updatePomodoroDisplay();
+            pomodoroPausedTime = pomodoroTimer;
+        } else {
+            clearInterval(pomodoroInterval);
+            pomodoroPausedTime = 25 * 60;
+            isPomodoroStarted = false;
+            alert("Pomodoro completed! Take a 5-minute break!");
+            updatePomodoroDisplay();
+        }
+    }, 1000);
+}
+
+function startBreakTimer() {
+    if(isBreakStarted) return;
+    isBreakStarted = true;
+
+    breakInterval = setInterval(() => {
+        if (breakTimer > 0) {
+            breakTimer--;
+            updateBreakDisplay();
+            breakPausedTime = breakTimer;
+        } else {
+            clearInterval(breakInterval);
+            breakPausedTime = 5 * 60;
+            isBreakStarted = false;
+            alert("Break over! Time to get back to work!");
+            updateBreakDisplay();
+        }
+    }, 1000);
+}
+
+function pausePomodoroTimer() {
+    clearInterval(pomodoroInterval);
+    pomodoroTimer = pomodoroPausedTime;
+    isPomodoroStarted = false;
+}
+
+function pauseBreakTimer() {
+    clearInterval(breakInterval);
+    breakTimer = breakPausedTime;
+    isBreakStarted = false;
+}
+
+function resetPomodoroTimer() {
+    clearInterval(pomodoroInterval);
+    pomodoroTimer = 25 * 60;
+    pomodoroPausedTime = pomodoroTimer;
+    isPomodoroStarted = false;
+    updatePomodoroDisplay();
+}
+
+function resetBreakTimer() {
+    clearInterval(breakInterval);
+    breakTimer = 5 * 60;
+    breakPausedTime = breakTimer;
+    isBreakStarted = false;
+    updateBreakDisplay();
+}
+
+startButton.addEventListener("click", startPomodoroTimer);
+pauseButton.addEventListener("click", pausePomodoroTimer);
+startBreakButton.addEventListener("click", startBreakTimer);
+pauseBreakButton.addEventListener("click", pauseBreakTimer);
+resetButton.addEventListener("click", resetPomodoroTimer);
+resetBreakButton.addEventListener("click", resetBreakTimer);
+
+updatePomodoroDisplay();
+updateBreakDisplay();
