@@ -47,13 +47,19 @@ function showMuteButton() {
 function startPomodoroTimer() {
   if (isPomodoroStarted) return;
   isPomodoroStarted = true;
+
+  let startTime = Date.now() - (25 * 60 - pomodoroPausedTime) * 1000;
+
   pomodoroInterval = setInterval(() => {
+    const currentTime = Date.now();
+    const elapsedTime = Math.floor((currentTime - startTime) / 1000);
+    pomodoroTimer = 25 * 60 - elapsedTime;
+
     if (pomodoroTimer > 0) {
-      pomodoroTimer--;
       updatePomodoroDisplay();
-      pomodoroPausedTime = pomodoroTimer;
     } else {
       clearInterval(pomodoroInterval);
+      pomodoroTimer = 0;
       pomodoroPausedTime = 25 * 60;
       isPomodoroStarted = false;
       alert("Pomodoro completed! Take a 5-minute break!");
@@ -70,13 +76,18 @@ function startBreakTimer() {
   if (isBreakStarted) return;
   isBreakStarted = true;
 
+let startTime = Date.now() - (5 * 60 - breakPausedTime) * 1000;
+
   breakInterval = setInterval(() => {
+    const currentTime = Date.now();
+    const elapsedTime = Math.floor((currentTime - startTime) / 1000);
+    breakTimer = 5 * 60 - elapsedTime;
+
     if (breakTimer > 0) {
-      breakTimer--;
       updateBreakDisplay();
-      breakPausedTime = breakTimer;
     } else {
       clearInterval(breakInterval);
+      breakTimer = 0;
       breakPausedTime = 5 * 60;
       isBreakStarted = false;
       alert("Break over! Time to get back to work!");
@@ -86,18 +97,18 @@ function startBreakTimer() {
       }
       updateBreakDisplay();
     }
-  }, 1000);
+  }, 100);
 }
 
 function pausePomodoroTimer() {
   clearInterval(pomodoroInterval);
-  pomodoroTimer = pomodoroPausedTime;
+  pomodoroPausedTime = pomodoroTimer;
   isPomodoroStarted = false;
 }
 
 function pauseBreakTimer() {
   clearInterval(breakInterval);
-  breakTimer = breakPausedTime;
+  breakPausedTime = breakTimer;
   isBreakStarted = false;
 }
 
